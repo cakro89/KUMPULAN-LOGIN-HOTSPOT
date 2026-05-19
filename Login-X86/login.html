@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title id="title"></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width; initial-scale=1.0; maximum-scale=1.0;" />
+    <link rel="stylesheet" href="style.css">	
+	<script type="text/javascript" src="./script.js" async></script>
+
+</head>
+
+<body onload="voucher()">
+        $(if chap-id)
+        <form name="sendin" action="$(link-login-only)" method="post">
+            <input type="hidden" name="username" />
+            <input type="hidden" name="password" />
+            <input type="hidden" name="dst" value="$(link-orig)" />
+            <input type="hidden" name="popup" value="true" />
+        </form>
+
+        <script type="text/javascript" src="md5.js"></script>
+        <script type="text/javascript">
+            function doLogin() {
+                document.sendin.username.value = document.login.username.value;
+                document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value +
+                    '$(chap-challenge)');
+                document.sendin.submit();
+                return false;
+            }
+        </script>
+        $(endif)
+
+            <div id="main" class="main">
+            
+            <div class="box">
+                               
+                <h1 class="appbar-title shine">ASHOFYAN-HOTSPOT</h1>	
+				<span id="tanggalwaktu"></span><div  id="DisplayClock" class="clock" onload="showTime()"></div>
+				
+            </div>
+            <div class="box">
+			
+                <button id="btnvrc" class="small-button" onclick="voucher();"><i class="icon icon-ticket">&#xe802;</i> Voucher</button>
+                <button id="btnmem" class="small-button" onclick="member();"><i class="icon icon-user-circle-o">&#xf2be;</i> Member</button>
+                <!-- 
+                <button id="qr" class="small-button" onclick="window.location='https://laksa19.github.io/myqr';"> <i class="icon icon-qrcode">&#xe801;</i> QR Code</button>
+                -->
+            </div>
+            <div class="box" id="infologin">
+            </div>
+            <form autocomplete="off" name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()"
+                $(endif)>
+                <input type="hidden" name="dst" value="$(link-orig)" />
+                <input type="hidden" name="popup" value="true" />
+                <input class="username" name="username" type="text" value="$(username)" />
+                <input class="password" name="password" placeholder="Password" type="hidden" />
+
+                <button class="button" type="submit"><i class="icon icon-login">&#xe803;</i> Login</button>
+			<marquee> Untuk Pembelian Voucer dan Pemasangan Bisa Hub Admin +62 857-7777-7869 </marquee>
+            </form>
+
+            $(if trial == 'yes')
+            <div class="box">Coba gratis <a style="text-decoration: underline; color:#fff;" href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">klik
+                    di sini</a></div>			
+            $(endif)
+			<!-- Gambar Slideshow -->
+		<div class="page__content page__content--with-header">
+			<div class="slideshow-container">
+				<div class="mySlides fade">
+					<img src="ml.jpg" style="width:100%">
+				</div>
+				<div class="mySlides fade">
+					<img src="pub.jpg" style="width:100%">					
+				</div>
+				<div class="mySlides fade">
+					<img src="ff.jpeg" style="width:100%">
+				</div>
+				<a class="prev" onclick="plusSlides(-1)"></a>
+				<a class="next" onclick="plusSlides(1)"></a>
+			</div>
+			<br>
+			<div style="text-align:center">
+				<span class="dot" onclick="currentSlide(1)"></span>
+				<span class="dot" onclick="currentSlide(2)"></span>
+				<span class="dot" onclick="currentSlide(3)"></span>
+			</div>
+
+
+<script>
+		let slideIndex = 0;
+		showSlides();
+
+		function showSlides() {
+			let i;
+			let slides = document.getElementsByClassName("mySlides");
+			let dots = document.getElementsByClassName("dot");
+			for (i = 0; i < slides.length; i++) {
+				slides[i].style.display = "none";
+			}
+			slideIndex++;
+			if (slideIndex > slides.length) { slideIndex = 1 }
+			for (i = 0; i < dots.length; i++) {
+				dots[i].className = dots[i].className.replace(" active", "");
+			}
+			slides[slideIndex - 1].style.display = "block";
+			dots[slideIndex - 1].className += " active";
+			setTimeout(showSlides, 2000); // Change image every 2 seconds
+		}
+	</script>
+            $(if error)<div class="notice">$(error)</div>$(endif)
+			<!-- Credit Link - Tolong Jangan Hapus Bagian Ini -->
+<div class="copy">Copyright &copy; <script type="text/javascript">new Date().getFullYear()>2016&&document.write(new Date().getFullYear());</script> Powered By Mikrotik</a></div>
+<!--<a class='fixed-whatsapp' href='https://api.whatsapp.com/send?phone=6285795164729&amp;text=Permisi MAU TANYA TENTANG FS NETWORK,  ' rel='nofollow noopener' target='_blank' title='Whatsapp'>
+<svg viewBox='0 0 24 24' width='34' height='34'>
+<path fill='#ffffff' d='M16.75,13.96C17,14.09 17.16,14.16 17.21,14.26C17.27,14.37 17.25,14.87 17,15.44C16.8,16 15.76,16.54 15.3,16.56C14.84,16.58 14.83,16.92 12.34,15.83C9.85,14.74 8.35,12.08 8.23,11.91C8.11,11.74 7.27,10.53 7.31,9.3C7.36,8.08 8,7.5 8.26,7.26C8.5,7 8.77,6.97 8.94,7H9.41C9.56,7 9.77,6.94 9.96,7.45L10.65,9.32C10.71,9.45 10.75,9.6 10.66,9.76L10.39,10.17L10,10.59C9.88,10.71 9.74,10.84 9.88,11.09C10,11.35 10.5,12.18 11.2,12.87C12.11,13.75 12.91,14.04 13.15,14.17C13.39,14.31 13.54,14.29 13.69,14.13L14.5,13.19C14.69,12.94 14.85,13 15.08,13.08L16.75,13.96M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C10.03,22 8.2,21.43 6.65,20.45L2,22L3.55,17.35C2.57,15.8 2,13.97 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12C4,13.72 4.54,15.31 5.46,16.61L4.5,19.5L7.39,18.54C8.69,19.46 10.28,20 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4Z'/>
+</svg> -->
+<!-- End Credit Link -->
+        </div>
+<!-- 
+            <table class="table">
+                    <caption style="font-size: 16px; font-weight: bold; margin-bottom:5px;">Paket Internet WiFi</caption>
+                    <tr>
+                        <th>Paket</th>
+                        <th>Aktif</th>
+                        <th>Harga</th>
+                    </tr>
+                    <tr>
+                        <td>1H</td>
+                        <td>24 Jam</td>
+                        <td>Rp 0.000</td>
+                    </tr>
+                    <tr>
+                        <td>7H</td>
+                        <td>7 hari</td>
+                        <td>Rp 0.000</td>
+                    </tr>
+                    <tr>
+                        <td>Rumahan</td>
+                        <td>30 Hari</td>
+                        <td>Rp 0.000</td>
+                    </tr>
+                </table>
+                <br />
+                <div>
+                    Voucher tidak bisa dibeli!!!<br>
+                    Beli ke tukang WiFi lainnya saja!!!
+                </div>
+				 -->
+        </div>
+        <br />
+       
+
+<script type="text/javascript">
+var hostname = window.location.hostname;
+document.getElementById('title').innerHTML = hostname  + " > login";
+
+document.login.username.focus();
+
+var infologin = document.getElementById('infologin');
+infologin.innerHTML = "Masukkan Kode Voucher<br>kemudian klik login.";
+
+// login page 2 mode by Laksamadi Guko
+var username = document.login.username;
+var password = document.login.password;
+
+username.placeholder = "Kode Voucher";
+
+// set password = username
+function setpass() {
+    var user = username.value
+    //user = user.toLowerCase();
+    username.value = user;
+    password.value = user;
+}
+
+username.onkeyup = setpass;
+
+// change to voucher mode
+function voucher() {
+    username.focus();
+    username.onkeyup = setpass;
+    username.placeholder = "Kode Voucher";
+    username.style = "border-radius:3px;"
+    password.type = "hidden";
+    infologin.innerHTML = "Masukkan Kode Voucher<br>kemudian klik login.";
+}
+
+// change to member mode
+function member() {
+    username.focus();
+    username.onkeyup = "";
+    username.placeholder = "Username";
+    username.style = "border-radius:3px 3px 0px 0px;"
+    password.type = "password";
+    infologin.innerHTML = "Perhatikan Huruf Besar/Kecil Untuk Penulisan Username dan Password";
+}
+function showTime(){
+	var date = new Date();
+	var h = date.getHours();
+	var m = date.getMinutes();
+	var s = date.getSeconds();
+	var session = "AM";
+
+	if(h == 0){
+		h = 12;
+	}
+	if (h > 12) {
+		h = h - 12 ;
+		session = "PM";
+	}
+
+	h = (h<10) ? "0" + h : h;
+	m = (m<10) ? "0" + m : m;
+	s = (s<10) ? "0" + s : s;
+	var tw = new Date();
+	var tahun= tw.getFullYear ();
+	var hari= tw.getDay ();
+	var bulan= tw.getMonth ();
+	var tanggal= tw.getDate ();
+	var hariarray=new Array("Minggu,","Senin,","Selasa,","Rabu,","Kamis,","Jum'at,","Sabtu,");
+	var bulanarray=new Array("Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","Nopember","Desember");
+	document.getElementById("DisplayClock").innerHTML = hariarray[hari]+" "+tanggal+" "+bulanarray[bulan]+" "+tahun+"  "+"JAM"+"  "+h + ":" + m + ":" + s + " " + session;
+	setTimeout(showTime, 1000);
+}
+showTime();
+</script>
+</a>
+</script >
+</body>
+</html>

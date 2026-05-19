@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title id="title"></title>
+	<link rel="icon" href="logo2.png" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="theme-color" content="#00755b" />
+    <meta name="viewport" content="width=device-width; initial-scale=1.0; maximum-scale=1.0;" />
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+        $(if chap-id)
+        <form name="sendin" action="$(link-login-only)" method="post">
+            <input type="hidden" name="username" />
+            <input type="hidden" name="password" />
+            <input type="hidden" name="dst" value="$(link-orig)" />
+            <input type="hidden" name="popup" value="true" />
+        </form>
+
+        <script type="text/javascript" src="md5.js"></script>
+		<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/PrayTimes.js"></script>
+<script type="text/javascript" src="js/custom.js"></script>	
+        <script type="text/javascript">
+            function doLogin() {
+                document.sendin.username.value = document.login.username.value;
+                document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value +
+                    '$(chap-challenge)');
+                document.sendin.submit();
+                return false;
+            }
+        </script>
+        $(endif)
+
+            <div id="main" class="main">
+ <body>
+
+ <marquee style= "font-size:14px;font-weight:bold; color:#FFFFFF;">Selamat Datang di Nur Aiswa Caal Hotspot | Solusi Internet Murah | Jangan lupa Shalat 5 Waktu dan Istirahat !!!.. Terima Kasih...</marquee>
+ </body>
+            <div class="box">
+				<img src="idul.png" alt="Logo" style="width:100%; height:auto;"/>
+                 <span style="color: rgb(255, 211, 15)">
+                    <h1>Nur Aiswa Caal Hotspot</h1></span><bold></bold>
+            </div>
+            <div class="box">
+                <button id="btnvrc" class="small-button" onclick="voucher();"><i class="icon icon-ticket">&#xe802;</i> Voucher</button>
+                <button id="btnmem" class="small-button" onclick="member();"><i class="icon icon-user-circle-o">&#xf2be;</i> Member</button>
+                
+            </div>
+            <div class="box" id="infologin">
+            </div>
+            <form autocomplete="off" name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()"
+                $(endif)>
+                <input type="hidden" name="dst" value="$(link-orig)" />
+                <input type="hidden" name="popup" value="true" />
+                <input class="username" name="username" type="text" value="$(username)" />
+                <input class="password" name="password" placeholder="Password" type="hidden" />
+
+                <button class="button" type="submit"><i class="icon icon-login">&#xe803;</i> Login</button>
+
+            </form>
+          
+			<!-- Menampilkan Hari, Bulan dan Tahun -->
+		<center><b><script type='text/javascript'>
+			<!--
+			var months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+			var myDays = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jum&#39;at', 'Sabtu'];
+			var date = new Date();
+			var day = date.getDate();
+			var month = date.getMonth();
+			var thisDay = date.getDay(),
+			    thisDay = myDays[thisDay];
+			var yy = date.getYear();
+			var year = (yy < 1000) ? yy + 1900 : yy;
+			document.write(thisDay + ', ' + day + ' ' + months[month] + ' ' + year);
+			//-->
+		</script></center></b>
+		
+<center><b><div id="jam"></div></center></b>
+
+           Sebelum waktu habis.. 
+		   <marquee direction="left" scrollamount="2" align="center" behavior="alternate">Kode voucher jangan sampe hilang...!!!</marquee>
+
+            <table class="table">
+                    <caption style="font-size: 16px; font-weight: bold; color:#FFFFFF;">DAFTAR HARGA VOUCHER WIFI</caption>
+                   <tr>
+                        <th>PAKET</th>
+					    <th>MASA AKTIF</th>
+                        <th>HARGA</th>
+                    </tr>
+					<tr>
+                        <td>Paket 12 Jam</td>
+                       	<td>12 Jam</td>
+                        <td>Rp 10.000</td>
+                    </tr>
+					<tr>
+                      <td>Paket 24 Jam</td>
+                       	<td>1 Hari</td>
+                        <td>Rp 12.000</td>
+						 </tr>
+					<tr>
+                      <td>Paket 30 Hari</td>
+                       	<td>1 Bulan</td>
+                        <td>Rp 170.000</td>
+					</table>
+				<span class="box"><a style="text-decoration: underline; color:#fff;" href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)"></a></span><br />
+				<style>
+	.blink {
+  animation: blink-animation 1s steps(5, start) infinite;
+  -webkit-animation: blink-animation 1s steps(5, start) infinite;
+}
+@keyframes blink-animation {
+  to {
+    visibility: hidden;
+  }
+}
+@-webkit-keyframes blink-animation {
+  to {
+    visibility: hidden;
+  }
+}
+</style>
+<span class="blink">Voucher bisa dibeli diNur Aiswa Caal Hotspot</span><div>
+
+<div><span class="blink"></span></div>
+<div><span class="blink"></span></div>
+<div><span class="blink"></span></div>
+<div><span class="blink"></span></div>
+<span class="blink"></span></div>
+                <span class="box"><a style="text-decoration: underline; color:#fff;" href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)"></a></span><br />
+                <div><div>
+                    </div>
+					<div>
+</div>
+                    </div>
+        </div>
+		
+        <br/>
+		</br>
+        
+      
+        </div>
+        </div>
+        <H3></H3>
+        <br />
+        <div class="box" style="color:#000;">
+            </i><br />
+            <i>.<a style="color:#000000; text-decoration:underline;" href="https://laksa19.github.io">.</a></i>
+            <!-- Tolong jangan dihilangkan bagian ini-->
+        </div>
+		     
+
+
+<script type="text/javascript">
+var hostname = window.location.hostname;
+document.getElementById('title').innerHTML = hostname  + " > login";
+
+document.login.username.focus();
+
+var infologin = document.getElementById('infologin');
+infologin.innerHTML = "Masukkan Kode Voucher<br>kemudian klik login.";
+
+// login page 2 mode by Laksamadi Guko
+var username = document.login.username;
+var password = document.login.password;
+
+username.placeholder = "Kode Voucher";
+
+// set password = username
+function setpass() {
+    var user = username.value
+    //user = user.toLowerCase();
+    username.value = user;
+    password.value = user;
+}
+
+username.onkeyup = setpass;
+
+// change to voucher mode
+function voucher() {
+    username.focus();
+    username.onkeyup = setpass;
+    username.placeholder = "Kode Voucher";
+    username.style = "border-radius:3px;"
+    password.type = "hidden";
+    infologin.innerHTML = "Masukkan Kode Voucher<br>kemudian klik login.";
+}
+
+// change to member mode
+function member() {
+    username.focus();
+    username.onkeyup = "";
+    username.placeholder = "Username";
+    username.style = "border-radius:3px 3px 0px 0px;"
+    password.type = "password";
+    infologin.innerHTML = "Masukkan Username dan Password<br>kemudian klik login.";
+}
+</script>
+<script type="text/javascript">
+// 1 detik = 1000
+window.setTimeout("waktu()",1000);  
+function waktu() {   
+var tanggal = new Date();  
+setTimeout("waktu()",1000);  
+document.getElementById("jam").innerHTML = tanggal.getHours()+":"+tanggal.getMinutes()+":"+tanggal.getSeconds();
+}
+</script>
+</body>
+
+</html>
